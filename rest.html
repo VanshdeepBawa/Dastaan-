@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dastaan - Multicuisine Family Restaurant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #800000; /* Deep Maroon */
+            --secondary-color: #DAA520; /* Gold */
+            --accent-color: #FFFAF0; /* Floral White for contrasts */
+            --bg-light: #FAFAFA;
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --font-main: 'Open Sans', sans-serif;
+            --font-head: 'Merriweather', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-head);
+            color: var(--primary-color);
+        }
+
+        /* --- Scroll Animation Classes --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Hero Section */
+#home {
+    position: relative;
+    height: 100vh; /* Takes up the full viewport height */
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text-light);
+    overflow: hidden; /* Contains the zooming background */
+    padding: 0 2rem;
+}
+
+/* Cinematic Zooming Background */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Darkens the edges so the text pops */
+    background: linear-gradient(rgba(128, 0, 0, 0.6), rgba(20, 20, 20, 0.9)), url('./image_88f17d.jpg') center/cover;
+    z-index: -1;
+    animation: kenBurns 20s infinite alternate ease-in-out;
+}
+
+@keyframes kenBurns {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); } /* Slow zoom effect */
+}
+
+#home h1 {
+    color: var(--secondary-color);
+    font-size: 5.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+    animation: fadeInDown 1.2s ease-out;
+}
+
+.tagline {
+    font-size: 1.8rem;
+    margin-bottom: 3rem;
+    font-style: italic;
+    opacity: 0.95;
+    text-shadow: 1px 2px 5px rgba(0,0,0,0.5);
+    animation: fadeInUp 1.2s ease-out;
+}
+
+/* Floating Badges */
+.badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px); /* Creates a frosted glass effect */
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    border: 1px solid rgba(218, 165, 32, 0.5);
+    animation: fadeInUp 1s ease-out 0.4s;
+    animation-fill-mode: both;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.badges:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+}
+
+.badge-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.star {
+    color: var(--secondary-color);
+    text-shadow: 0 0 8px rgba(218, 165, 32, 0.6);
+}
+
+/* Bouncing Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--secondary-color);
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+    opacity: 0.8;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+    40% { transform: translateY(-20px) translateX(-50%); }
+    60% { transform: translateY(-10px) translateX(-50%); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+        /* About Section */
+        #about {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        #about p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Menu Section */
+        #menu {
+            background-color: var(--text-light);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+            padding: 5rem 3rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .menu-note {
+            text-align: center;
+            font-style: italic;
+            color: #888;
+            margin-bottom: 4rem;
+        }
+
+        .menu-categories-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        .menu-category {
+            background: #FFF;
+            border: 1px solid #EEE;
+            border-radius: 8px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.07);
+        }
+
+        .menu-category h3 {
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #DDD;
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .item-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+        }
+
+        /* Gallery Section */
+        #gallery {
+            max-width: 100%;
+            padding: 5rem 2rem;
+            background-color: var(--accent-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item-container:hover .gallery-item {
+            transform: scale(1.1);
+        }
+
+        .gallery-item-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0));
+            padding: 1rem;
+            color: #FFF;
+            font-size: 0.95rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item-container:hover .item-overlay {
+            opacity: 1;
+        }
+
+        /* Reviews Section */
+        #reviews {
+            background-color: var(--bg-light);
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .review-card {
+            background: #FFF;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--secondary-color);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .review-stars {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+        }
+
+        /* Location Section */
+        #location {
+            background-color: var(--accent-color);
+            padding: 5rem 2rem;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .location-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: #555;
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+        }
+
+        .location-map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .location-map {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        footer h2 {
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .portfolio-note {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            #home h1 { font-size: 4rem; }
+            .location-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            #home h1 { font-size: 3.5rem; }
+            .nav-links { display: none; } /* Consider a mobile burger menu here */
+            .badges { flex-direction: column; gap: 0.5rem; padding: 1rem 2rem; }
+            .menu-category { padding: 1.5rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">Dastaan</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#location">Location</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+<section id="home">
+    <div class="hero-bg"></div>
+    <h1>Dastaan</h1>
+    <p class="tagline">Multicuisine Family Restaurant</p>
+    <div class="badges">
+        <div class="badge-item">
+            <span class="star">★★★★☆</span> 4.2 (198 reviews)
+        </div>
+        <div class="badge-item">
+            Price: ₹200–400 per person
+        </div>
+    </div>
+    <div class="scroll-indicator">↓</div>
+</section>
+
+    <!-- About Section -->
+    <section id="about" class="fade-in">
+        <h2 class="section-title">Our Story</h2>
+        <p>Welcome to Dastaan, a premier multicuisine family restaurant where every meal is a celebration of taste. We offer a delightful blend of traditional and contemporary flavors in a warm, inviting setting, available for both dine-in and takeaway.</p>
+        <p>Conveniently located on Mall Road in the Old City of Bathinda, we cater to all your gatherings. Choose from our comfortable indoor seating, or experience the fresh air in our beautifully reviewed outdoor area. Our dedicated staff is here to ensure an unforgettable culinary journey for you and your loved ones.</p>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="fade-in">
+        <h2 class="section-title">Explore Our Menu</h2>
+        <p class="menu-note">Prices shown are illustrative/sample data for portfolio purposes.</p>
+
+        <div class="menu-categories-container">
+            <!-- Category 1 -->
+            <div class="menu-category">
+                <h3>Agra Ki Chaat Se</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Paani Puri</span>
+                            <span class="item-desc">Crispy puris with tangy water</span>
+                        </div>
+                        <span class="item-price">₹40</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Bhel Puri</span>
+                            <span class="item-desc">Puffed rice and snack mix</span>
+                        </div>
+                        <span class="item-price">₹60</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Aloo Tikki Chaat</span>
+                            <span class="item-desc">Fried cutlet with yogurt & chutneys</span>
+                        </div>
+                        <span class="item-price">₹70</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Dahi Bhalla</span>
+                            <span class="item-desc">Vadas soaked in creamy dahi</span>
+                        </div>
+                        <span class="item-price">₹80</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="menu-category">
+                <h3>South Indian</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Masala Dosa</span>
+                            <span class="item-desc">Crispy crepe with potato filling</span>
+                        </div>
+                        <span class="item-price">₹140</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Onion Uttapam</span>
+                            <span class="item-desc">Thick pancake with onions</span>
+                        </div>
+                        <span class="item-price">₹120</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Idli Sambhar</span>
+                            <span class="item-desc">Steamed cakes with lentil soup</span>
+                        </div>
+                        <span class="item-price">₹90</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">South Indian Platter</span>
+                            <span class="item-desc">Assortment of dosas, idlis, and vada</span>
+                        </div>
+                        <span class="item-price">₹220</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="menu-category">
+                <h3>Beverages</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Masala Tea</span>
+                        </div>
+                        <span class="item-price">₹40</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Soft Drinks</span>
+                        </div>
+                        <span class="item-price">₹50</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Virgin Mojito</span>
+                        </div>
+                        <span class="item-price">₹110</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Chocolate Shake</span>
+                        </div>
+                        <span class="item-price">₹130</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="menu-category">
+                <h3>Breakfast</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Aloo Parantha</span>
+                        </div>
+                        <span class="item-price">₹60</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Poha</span>
+                        </div>
+                        <span class="item-price">₹80</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Chole Bhature</span>
+                        </div>
+                        <span class="item-price">₹120</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 5 -->
+            <div class="menu-category">
+                <h3>Sandwiches, Burgers & Fries</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Veg Grilled Sandwich</span>
+                        </div>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Aloo Tikki Burger</span>
+                        </div>
+                        <span class="item-price">₹80</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <span class="item-name">Classic French Fries</span>
+                        </div>
+                        <span class="item-price">₹90</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="fade-in">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item-container">
+                <img src="image_88ea59.jpg" alt="Butter Naan with Dal Makhani" class="gallery-item">
+                <div class="item-overlay">Our Signature Dal Makhani & Naan</div>
+            </div>
+            <div class="gallery-item-container">
+                <img src="image_88eed3.jpg" alt="Veg Grilled Sandwich" class="gallery-item">
+                <div class="item-overlay">Quick Bites: Veg Grilled Sandwich</div>
+            </div>
+            <div class="gallery-item-container">
+                <img src="image_88f254.jpg" alt="Agra Ki Chaat Se - Aloo Tikki" class="gallery-item">
+                <div class="item-overlay">Tangy Agra Ki Chaat - Aloo Tikki</div>
+            </div>
+            <div class="gallery-item-container">
+                <img src="image_88ee17.jpg" alt="Our Warm Indoor Seating and Staff" class="gallery-item">
+                <div class="item-overlay">Dedicated Team in our Warm Indoors</div>
+            </div>
+            <div class="gallery-item-container">
+                <img src="image_88f1de.jpg" alt="Pasta - Multicuisine Fusion" class="gallery-item">
+                <div class="item-overlay">Creamy White Sauce Pasta</div>
+            </div>
+            <div class="gallery-item-container">
+                <img src="image_88f21e.jpg" alt="Dastaan Dessert Special - Jalebi" class="gallery-item">
+                <div class="item-overlay">Sweet Finale: Dastaan Special Jalebi</div>
+            </div>
+            <div class="gallery-item-container">
+                <img src="image_88f1bc.jpg" alt="Our Beautiful Outdoor Sitting Area" class="gallery-item">
+                <div class="item-overlay">Unwind in our Outdoor Seating Area</div>
+            </div>
+            <div class="gallery-item-container">
+                <img src="image_88f19e.png" alt="Dastaan Restaurant Signage at Night" class="gallery-item">
+                <div class="item-overlay">Dastaan by Night</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="fade-in">
+        <h2 class="section-title">Guest Experiences</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <p class="review-text">"Great experience, tasty food, best service in town"</p>
+                <div class="review-stars">★★★★★</div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Restaurant was good, ambience was also nice, staff was attentive"</p>
+                <div class="review-stars">★★★★★</div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Prices are very reasonable considering quality and portion size."</p>
+                <div class="review-stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="fade-in">
+        <h2 class="section-title">Find Us</h2>
+        <div class="location-grid">
+            <div class="location-info">
+                <h3>Our Location</h3>
+                <p>📍 Mall Road, Old City,<br> Bathinda, Punjab 151001</p>
+                <p>Conveniently situated in the heart of Old City, just off Hanuman Chowk. Check the map for exact details.</p>
+            </div>
+            <div class="location-map-container">
+                <img src="D:\Websites\resto\Screenshot 2026-06-17 165935.png" alt="Map showing the exact location of Dastaan restaurant in Bathinda" class="location-map">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>Dastaan</h2>
+        <p>Mall Rd, Old City, Bathinda</p>
+        <p>Multicuisine Family Restaurant</p>
+        <p class="portfolio-note">Sample site — built for portfolio purposes.</p>
+    </footer>
+
+    <!-- Simple JavaScript for animations on scroll -->
+    <script>
+        const faders = document.querySelectorAll('.fade-in');
+
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('appear');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+
+</body>
+</html>
